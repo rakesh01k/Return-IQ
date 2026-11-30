@@ -1,0 +1,25 @@
+text,label,product,date,sentiment
+"The shirt is too tight across the shoulders and does not fit.",Sizing,Classic cotton shirt,2026-11-15,Negative
+"These shoes run much smaller than the size chart suggests.",Sizing,Running shoes,2026-11-16,Negative
+"Waist is loose but the hips are tight; the trousers do not fit.",Sizing,Straight leg trousers,2026-11-17,Negative
+"Ordered my usual size, but this jacket is too small in the chest.",Sizing,Lightweight jacket,2026-11-18,Negative
+"मेरे लिए यह जूता बहुत छोटा है और सही फिट नहीं है।",Sizing,Walking shoes,2026-11-19,Negative
+"ఈ షర్ట్ చాలా బిగుతుగా ఉంది, సరైన సైజు కాదు.",Sizing,Casual shirt,2026-11-20,Negative
+"The ceramic mug arrived cracked with pieces loose in the box.",Damaged Item,Ceramic mug set,2026-11-15,Negative
+"The blender jar has a broken handle and a chipped edge.",Damaged Item,Kitchen blender,2026-11-16,Negative
+"One glass was shattered when I opened the parcel.",Damaged Item,Drinking glass set,2026-11-17,Negative
+"The headphones arrived damaged and the left side does not work.",Damaged Item,Wireless headphones,2026-11-18,Negative
+"पैकेट खुला था और प्लेट टूटी हुई आई।",Damaged Item,Ceramic plate,2026-11-19,Negative
+"పార్సెల్‌లో ఉన్న కప్పు పగిలిపోయి వచ్చింది.",Damaged Item,Coffee cup,2026-11-20,Negative
+"I ordered black trainers but received brown sandals instead.",Wrong Product,Everyday footwear,2026-11-15,Negative
+"The package contains a blue case, but I ordered the red one.",Wrong Product,Phone case,2026-11-16,Negative
+"Received a different model from the one shown on my order.",Wrong Product,Wireless mouse,2026-11-17,Negative
+"The delivered shirt is a different color and style than I purchased.",Wrong Product,Oxford shirt,2026-11-18,Negative
+"मैंने सफेद कुर्सी मंगाई थी, लेकिन काली मेज़ मिली।",Wrong Product,Home furniture,2026-11-19,Negative
+"నేను నల్ల షూస్ ఆర్డర్ చేశాను కానీ తెల్ల సాండల్స్ వచ్చాయి.",Wrong Product,Footwear order,2026-11-20,Negative
+"My order arrived three days after the promised delivery date.",Late Delivery,Parcel delivery,2026-11-15,Negative
+"The courier delivered the package late, after the event was over.",Late Delivery,Gift order,2026-11-16,Negative
+"The delivery was delayed and missed the date shown at checkout.",Late Delivery,Home delivery,2026-11-17,Negative
+"Tracking showed no movement for a week and the parcel came late.",Late Delivery,Electronics order,2026-11-18,Negative
+"मेरा ऑर्डर अभी तक नहीं आया, बहुत देर हो गई।",Late Delivery,Online order,2026-11-19,Negative
+"Naa order inka raledu, chala late ayyindi.",Late Delivery,Customer order,2026-11-20,Negative
