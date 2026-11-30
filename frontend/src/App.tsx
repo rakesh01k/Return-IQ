@@ -8,7 +8,7 @@ import {
   RefreshCw, Package, Truck, Ruler, AlertTriangle, MessageSquareText, SlidersHorizontal
 } from 'lucide-react'
 
-const API = import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? 'https://returniq-backend-90p6.onrender.com' : 'http://127.0.0.1:8000')
+const API = import.meta.env.PROD ? '' : (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000')
 const labels = ['Sizing', 'Damaged Item', 'Wrong Product', 'Late Delivery']
 const displayCategoryName = (label: string) => ({
   Sizing: 'Size & Fit Issues',
