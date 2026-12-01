@@ -152,30 +152,46 @@ Further validation using representative, independently labelled customer return 
 
 ---
 
-## 🏗️ System Architecture
+## 🏗️ Project Pipelines
+
+### System architecture
 
 ```mermaid
-flowchart TD
-    A["Customer comment or CSV"] --> B["React + Vite frontend on Vercel"]
-    B -->|"/api proxy"| C["FastAPI backend on Render"]
-    C --> D{"Selected model"}
-    D --> E["TF-IDF + Logistic Regression"]
-    D --> F["DistilBERT when model files are available"]
-    E --> G["Category, confidence and scores"]
-    F --> G
-    G --> B
-    C --> H[("PostgreSQL prediction history")]
-    B --> I["Batch analytics and CSV export"]
+flowchart LR
+    USER["Customer or analyst"] --> UI["React + TypeScript frontend<br/>Vite · Vercel"]
+    UI -->|"/api/* same-origin rewrite"| API["FastAPI backend · Render"]
+    API --> VALIDATE["Validate input and select model"]
+    VALIDATE --> TFIDF["TF-IDF + Logistic Regression<br/>Production model"]
+    VALIDATE --> BERT["DistilBERT<br/>when model artifacts are available"]
+    TFIDF --> RESULT["Return category, confidence<br/>and class scores"]
+    BERT --> RESULT
+    RESULT --> UI
+    API -->|"Single-comment predictions"| DB[("PostgreSQL history")]
 ```
 
-### 🔄 Prediction Workflow
+### CSV batch-analysis pipeline
 
-1. Customer enters a return comment.
-2. Frontend sends the comment to the FastAPI backend.
-3. Backend processes the selected machine learning model.
-4. Model predicts one of the four return categories.
-5. Prediction confidence and class probabilities are returned.
-6. Frontend displays the classification results.
+```mermaid
+flowchart LR
+    CSV["CSV file"] --> PARSE["Browser parses rows<br/>Select comment column<br/>Optional ground-truth labels"]
+    PARSE --> CHUNKS["Send rows in API chunks"]
+    CHUNKS --> BATCH["FastAPI /api/predict/batch"]
+    BATCH --> MODEL["Classify each comment<br/>with selected model"]
+    MODEL --> ROWS["Predicted category<br/>confidence and scores"]
+    ROWS --> DASH["Batch dashboard"]
+    DASH --> INSIGHTS["Category mix · confidence<br/>low-score rows · label agreement"]
+    DASH --> EXPORT["Download classified CSV"]
+```
+
+Single-comment predictions are saved to PostgreSQL. CSV batch results remain in the current browser session and can be exported; they are not added to saved prediction history.
+
+### 🔄 Single-comment workflow
+
+1. The customer enters a return comment in Prediction Studio or the landing-page demo.
+2. The frontend sends it through Vercel's `/api` rewrite to FastAPI on Render.
+3. FastAPI validates the request and calls the selected model.
+4. The API returns a category and confidence scores; individual predictions are saved to PostgreSQL.
+5. The frontend displays the result and refreshes saved-history metrics.
 
 ---
 

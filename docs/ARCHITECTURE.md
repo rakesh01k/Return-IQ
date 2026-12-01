@@ -1,34 +1,50 @@
-# LoopBack architecture
+# ReturnIQ architecture and data pipelines
+
+## System architecture
 
 ```mermaid
-flowchart TD
-  U[Customer / Analyst] --> UI[React + TypeScript]
-  UI -->|REST JSON| API[FastAPI]
-  API --> VAL[Request validation]
-  VAL --> SEL{Selected model}
-  SEL --> TF[TF-IDF + Logistic Regression]
-  SEL --> DB[Fine-tuned DistilBERT]
-  TF --> OUT[Class + probability scores]
-  DB --> OUT
-  OUT --> PG[(PostgreSQL prediction history)]
-  API --> UI
-  NLP[Dataset cleaning, EDA, training and evaluation] --> TF
-  NLP --> DB
-  ART[(Local model artifacts)] --> TF
-  ART --> DB
+flowchart LR
+    USER["Customer or analyst"] --> UI["React + TypeScript frontend<br/>Vite · Vercel"]
+    UI -->|"/api/* same-origin rewrite"| API["FastAPI backend · Render"]
+    API --> VALIDATE["Validate input and select model"]
+    VALIDATE --> TFIDF["TF-IDF + Logistic Regression<br/>Production model"]
+    VALIDATE --> BERT["DistilBERT<br/>when model artifacts are available"]
+    TFIDF --> RESULT["Return category, confidence<br/>and class scores"]
+    BERT --> RESULT
+    RESULT --> UI
+    API -->|"Single-comment predictions"| DB[("PostgreSQL history")]
 ```
 
-## NLP path
+## Single-comment prediction
 
-1. **Input:** a natural-language return comment.
-2. **Validation:** enforce minimum/maximum length and model selection.
-3. **Baseline preprocessing:** lowercase, URL removal, punctuation cleanup and whitespace normalization.
-4. **TF-IDF:** unigram/bigram term-frequency features reweighted by inverse document frequency.
-5. **Logistic Regression:** multiclass classifier produces class probabilities.
-6. **Transformer path:** DistilBERT tokenizer creates token IDs and attention masks; fine-tuned classification head produces four class scores.
-7. **Evaluation:** use separate training, validation and test sets for DistilBERT; report accuracy, macro/weighted F1, per-class precision/recall and confusion matrix.
-8. **Persistence:** API stores prediction text, predicted class, confidence, model name and timestamp in PostgreSQL.
+```mermaid
+flowchart LR
+    COMMENT["Comment entered"] --> UI["Prediction Studio or landing demo"]
+    UI --> API["POST /api/predict"]
+    API --> MODEL["Selected classifier"]
+    MODEL --> RESULT["Category + confidence + class scores"]
+    RESULT --> UI
+    API --> DB[("Save individual prediction")]
+```
 
-## Storage decisions
+## CSV batch-analysis pipeline
 
-PostgreSQL stores structured application records and prediction history. CSV datasets and trained model weights remain in the local project filesystem; large binary model artifacts are not stored in relational tables.
+```mermaid
+flowchart LR
+    CSV["CSV file"] --> PARSE["Browser parses rows<br/>Select comment column<br/>Optional ground-truth labels"]
+    PARSE --> CHUNKS["Send rows in API chunks"]
+    CHUNKS --> BATCH["FastAPI /api/predict/batch"]
+    BATCH --> MODEL["Classify each comment<br/>with selected model"]
+    MODEL --> ROWS["Predicted category<br/>confidence and scores"]
+    ROWS --> DASH["Batch dashboard"]
+    DASH --> INSIGHTS["Category mix · confidence<br/>low-score rows · label agreement"]
+    DASH --> EXPORT["Download classified CSV"]
+```
+
+## Model and storage notes
+
+- Production deployments use TF-IDF + Logistic Regression. DistilBERT can be selected where its model artifacts and dependencies are available.
+- A supplied CSV label is used as ground truth for label-agreement reporting; labels are not sent to the classifier as prediction input.
+- Single-comment predictions are stored in PostgreSQL with their comment, predicted category, confidence, model, and timestamp.
+- Batch results remain in the browser session and are not inserted into PostgreSQL prediction history. The user can export them as CSV.
+- Model training and evaluation artifacts are separate from application prediction history.
