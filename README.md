@@ -7,8 +7,6 @@
 
 **Every return has a reason. Find it.**
 
-<img src="docs/images/landing-page.png" width="100%" alt="LoopBack Landing Page"/>
-
 <br/>
 
 [![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Explore_LoopBack-294B3C?style=for-the-badge)](https://returniq-dashboard.vercel.app)
@@ -63,43 +61,21 @@ The Overview and Batch Intelligence pages also list a six-reason taxonomy. The b
 
 ---
 
-## 🖥️ Application Screenshots
+## 🖥️ Current Application Screenshots
 
-### 🏠 Landing Page
+These screenshots show the updated app interface: the workspace navigation, refreshed dashboard styling, live PostgreSQL status, and CSV batch analysis workflow.
 
-The landing page introduces LoopBack and its customer returns intelligence workflow.
+### Overview Dashboard
 
-<img src="docs/images/landing-page.png" width="100%" alt="LoopBack Landing Page"/>
+The Overview summarizes saved individual predictions and shows the live database connection. These saved-history metrics are separate from CSV batch results.
 
-### 📊 Overview Dashboard
+<img src="docs/images/overview-dashboard.png" width="100%" alt="Current ReturnIQ Overview dashboard"/>
 
-The Overview summarizes saved individual predictions and shows the live PostgreSQL connection status. CSV batch results are shown separately in Batch Intelligence.
+### Batch Intelligence
 
-<img src="docs/images/overview-dashboard.png" width="100%" alt="ReturnIQ Overview dashboard with PostgreSQL status and saved-prediction analytics"/>
+Upload a CSV, inspect the return-category distribution, confidence scores, and supplied ground-truth labels, then export the classified results.
 
-### 📁 Batch Intelligence
-
-Upload return comments, inspect category-level confidence and ground-truth labels, then export the results.
-
-<img src="docs/images/batch-intelligence.png" width="100%" alt="ReturnIQ Batch Intelligence analysis and category drill-down"/>
-
-### 🔮 Prediction Studio
-
-Classify individual customer return comments and inspect the predicted category and probability distribution.
-
-<img src="docs/images/prediction-studio.png" width="100%" alt="LoopBack Prediction Studio"/>
-
-### 🧪 Model Laboratory
-
-Compare traditional machine learning with transformer-based NLP using the same test dataset.
-
-<img src="docs/images/model-laboratory.png" width="100%" alt="LoopBack Model Laboratory"/>
-
-### 📊 Confusion Matrix
-
-Visualize classification performance for both models across the four return categories.
-
-<img src="docs/images/confusion-matrix.png" width="100%" alt="TF-IDF and DistilBERT Confusion Matrices"/>
+<img src="docs/images/batch-intelligence.png" width="100%" alt="Current ReturnIQ Batch Intelligence dashboard"/>
 
 ---
 
@@ -268,12 +244,8 @@ ReturnIQ/
 │
 ├── docs/
 │   └── images/
-│       ├── landing-page.png
 │       ├── overview-dashboard.png
-│       ├── batch-intelligence.png
-│       ├── prediction-studio.png
-│       ├── confusion-matrix.png
-│       └── model-laboratory.png
+│       └── batch-intelligence.png
 │
 ├── .gitignore
 └── README.md
