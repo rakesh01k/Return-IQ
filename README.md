@@ -11,8 +11,8 @@
 
 <br/>
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Explore_LoopBack-294B3C?style=for-the-badge)](https://return-iq.vercel.app)
-[![Frontend](https://img.shields.io/badge/Frontend-Vercel-black?style=for-the-badge&logo=vercel)](https://return-iq.vercel.app)
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Explore_LoopBack-294B3C?style=for-the-badge)](https://returniq-dashboard.vercel.app)
+[![Frontend](https://img.shields.io/badge/Frontend-Vercel-black?style=for-the-badge&logo=vercel)](https://returniq-dashboard.vercel.app)
 [![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render)](https://returniq-backend-90p6.onrender.com)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![React](https://img.shields.io/badge/React-Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
@@ -28,6 +28,10 @@ LoopBack is an AI-powered e-commerce returns intelligence platform that transfor
 E-commerce businesses receive thousands of product return comments. These comments contain valuable information about product sizing, damaged items, incorrect products, and delivery issues.
 
 LoopBack automatically analyzes and classifies these comments, helping businesses understand customer dissatisfaction, identify recurring issues, and make better operational decisions.
+
+### 🧾 Try the demo CSV
+
+Batch Intelligence includes a **Download sample CSV** button. You can also open the tracked sample file directly: [`frontend/public/demo_return_comments.csv`](frontend/public/demo_return_comments.csv).
 
 ### 🎯 Currently Trained Model Categories
 
@@ -48,12 +52,14 @@ The Overview and Batch Intelligence pages also list a six-reason taxonomy. The b
 - 🧠 **Two ML models** – TF-IDF + Logistic Regression and fine-tuned DistilBERT.
 - 🔍 **Prediction Studio** – Classifies individual customer comments.
 - 📊 **Probability distribution** – Displays scores across all four categories.
-- 📁 **Batch Intelligence** – Supports batch-oriented return comment analysis.
-- 🗂️ **Dataset Explorer** – Explore the classification dataset.
-- 🧪 **Model Laboratory** – Compare machine learning models.
-- 📈 **Confusion Matrix** – Visualize actual and predicted classifications.
-- 🗄️ **PostgreSQL integration** – Database-backed application.
-- ⚡ **Fast inference** – Lightweight TF-IDF model for production deployment.
+- 📁 **Batch Intelligence** – Upload a CSV, choose its review-text and optional label columns, and analyze every valid row.
+- 📊 **Batch analytics** – Review category mix, confidence, low-confidence rows, and label agreement; export classified results as CSV.
+- 🗂️ **Dataset Explorer** – Search and filter the current batch results.
+- 🧭 **Review Intelligence** – Prioritize saved predictions and classified batch comments for human review.
+- 🧪 **Model Laboratory** – Inspect model evaluation and compare the available NLP approaches.
+- 🗄️ **PostgreSQL prediction history** – Individual predictions are saved and summarized on Overview; batch uploads are analyzed separately in the current browser session.
+- ⬇️ **Sample CSV download** – Download a demo file from Batch Intelligence to try the workflow.
+- ⚡ **Fast production inference** – The deployed API uses the lightweight TF-IDF model.
 
 ---
 
@@ -64,6 +70,18 @@ The Overview and Batch Intelligence pages also list a six-reason taxonomy. The b
 The landing page introduces LoopBack and its customer returns intelligence workflow.
 
 <img src="docs/images/landing-page.png" width="100%" alt="LoopBack Landing Page"/>
+
+### 📊 Overview Dashboard
+
+The Overview summarizes saved individual predictions and shows the live PostgreSQL connection status. CSV batch results are shown separately in Batch Intelligence.
+
+<img src="docs/images/overview-dashboard.png" width="100%" alt="ReturnIQ Overview dashboard with PostgreSQL status and saved-prediction analytics"/>
+
+### 📁 Batch Intelligence
+
+Upload return comments, inspect category-level confidence and ground-truth labels, then export the results.
+
+<img src="docs/images/batch-intelligence.png" width="100%" alt="ReturnIQ Batch Intelligence analysis and category drill-down"/>
 
 ### 🔮 Prediction Studio
 
@@ -162,20 +180,16 @@ Further validation using representative, independently labelled customer return 
 
 ```mermaid
 flowchart TD
-    A["Customer Return Comment"] --> B["React + Vite Frontend"]
-    B --> C["FastAPI Backend"]
-    C --> D{"Selected ML Model"}
-
+    A["Customer comment or CSV"] --> B["React + Vite frontend on Vercel"]
+    B -->|"/api proxy"| C["FastAPI backend on Render"]
+    C --> D{"Selected model"}
     D --> E["TF-IDF + Logistic Regression"]
-    D --> F["Fine-tuned DistilBERT"]
-
-    E --> G["Predicted Return Category"]
+    D --> F["DistilBERT when model files are available"]
+    E --> G["Category, confidence and scores"]
     F --> G
-
-    G --> H["Probability Distribution"]
-    H --> B
-
-    C --> I[("PostgreSQL Database")]
+    G --> B
+    C --> H[("PostgreSQL prediction history")]
+    B --> I["Batch analytics and CSV export"]
 ```
 
 ### 🔄 Prediction Workflow
@@ -255,6 +269,8 @@ ReturnIQ/
 ├── docs/
 │   └── images/
 │       ├── landing-page.png
+│       ├── overview-dashboard.png
+│       ├── batch-intelligence.png
 │       ├── prediction-studio.png
 │       ├── confusion-matrix.png
 │       └── model-laboratory.png
@@ -279,23 +295,21 @@ Install the following:
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/Lakshith-P/ReturnIQ.git
+git clone https://github.com/rakesh01k/Return-IQ.git
 
-cd ReturnIQ
+cd Return-IQ
 ```
 
 ### 2️⃣ Backend Setup
 
-Open a terminal:
+Open Terminal:
 
-```powershell
+```bash
 cd backend
 
-python -m venv .venv
-
-.\.venv\Scripts\Activate.ps1
-
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
 ### 3️⃣ Configure Environment Variables
@@ -314,7 +328,7 @@ Replace the database credentials with your own local PostgreSQL credentials.
 
 ### 4️⃣ Start the Backend
 
-```powershell
+```bash
 uvicorn app.main:app --reload --port 8000
 ```
 
@@ -334,9 +348,8 @@ http://localhost:8000/docs
 
 Open another terminal:
 
-```powershell
+```bash
 cd frontend
-
 npm install
 ```
 
@@ -348,7 +361,7 @@ VITE_API_BASE_URL=http://127.0.0.1:8000
 
 Start the frontend:
 
-```powershell
+```bash
 npm run dev
 ```
 
@@ -376,7 +389,10 @@ LoopBack provides REST API endpoints through FastAPI.
 | Endpoint | Method | Description |
 |---|---|---|
 | `/api/health` | GET | Backend health and model availability |
-| `/api/predict` | POST | Predict a customer return reason |
+| `/api/predict` | POST | Predict and save one customer return comment |
+| `/api/predict/batch` | POST | Classify a list of comments for batch analysis |
+| `/api/predictions/recent` | GET | Read recent saved individual predictions |
+| `/api/evaluation/latest` | GET | Read the latest model evaluation summary |
 
 ### Example Prediction Request
 
@@ -405,27 +421,26 @@ The actual prediction confidence and probability distribution depend on the cust
 
 ## ☁️ Deployment
 
-LoopBack uses separate hosting services for its frontend and backend.
+The deployed frontend and API are hosted separately. Vercel serves the React app and proxies `/api/*` requests to the FastAPI service on Render.
 
 ### 🌐 Frontend – Vercel
 
-Live application:
-
-https://return-iq.vercel.app
+Live application: [returniq-dashboard.vercel.app](https://returniq-dashboard.vercel.app)
 
 ### ⚙️ Backend – Render
 
-Backend service:
+FastAPI service: [returniq-backend-90p6.onrender.com](https://returniq-backend-90p6.onrender.com)
 
-https://returniq-backend-90p6.onrender.com
+The workspace uses PostgreSQL-backed history for individual predictions. Batch CSV analysis is kept separate from that saved prediction history; users can export their batch results from the app.
 
 ### 🚀 Production Model Availability
 
 | Component | Environment | Status |
 |---|---|---|
 | React Frontend | Vercel | Deployed |
+| `/api` proxy | Vercel rewrites | Deployed |
 | FastAPI Backend | Render | Deployed |
-| PostgreSQL | Render | Configured |
+| PostgreSQL | Backend service | Connected |
 | TF-IDF + Logistic Regression | Render | Production |
 | Fine-tuned DistilBERT | Localhost | Development |
 
@@ -463,7 +478,7 @@ By identifying recurring return reasons, e-commerce businesses can better unders
 
 **Turning customer feedback into actionable intelligence.**
 
-[🌐 Live Demo](https://return-iq.vercel.app) · [💻 GitHub Repository](https://github.com/Lakshith-P/ReturnIQ)
+[🌐 Live Demo](https://returniq-dashboard.vercel.app) · [💻 GitHub Repository](https://github.com/rakesh01k/Return-IQ)
 
 Built with ❤️ using Machine Learning, NLP and Full-Stack Development.
 
