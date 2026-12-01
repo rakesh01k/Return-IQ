@@ -154,6 +154,12 @@ Further validation using representative, independently labelled customer return 
 
 ## 🏗️ Project Pipelines
 
+### Pipeline infographic
+
+This visual summarizes how a single comment and a CSV batch move through ReturnIQ.
+
+<img src="docs/images/returniq-pipeline.png" width="100%" alt="ReturnIQ single-prediction and CSV batch pipelines"/>
+
 ### System architecture
 
 ```mermaid
